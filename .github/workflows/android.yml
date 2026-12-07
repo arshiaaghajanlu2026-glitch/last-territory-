@@ -7,6 +7,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get files
         uses: actions/checkout@v4
@@ -18,3 +19,17 @@ jobs:
           unzip -q last_territory_unlocked.zip -d extracted
           test -f extracted/last_territory/project.godot
           echo "PROJECT_FOUND"
+
+      - name: Inspect Godot project
+        run: |
+          echo "===== PROJECT FILE ====="
+          cat extracted/last_territory/project.godot
+
+          echo "===== GODOT VERSION ====="
+          grep -nE 'config/features|config_version' extracted/last_territory/project.godot || true
+
+          echo "===== EXPORT PRESETS ====="
+          find extracted/last_territory -name "export_presets.cfg"
+
+          echo "===== PROJECT FILES ====="
+          find extracted/last_territory -maxdepth 3 -type f | sort | head -200
